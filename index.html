@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Service World</title>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+</head>
+<body style="font-family:sans-serif;text-align:center;padding:30px">
+<h1>All Service World</h1>
+<p id="msg">Welcome</p>
+<button onclick="login()" style="padding:15px 30px;font-size:18px">Pi Login</button>
+<script>
+Pi.init({version:"2.0", sandbox:true});
+async function login(){
+ try{
+  const auth = await Pi.authenticate(['username'], function(p){});
+  document.getElementById('msg').innerText = "Hello " + auth.user.username;
+ }catch(e){
+  document.getElementById('msg').innerText = "Error: " + e;
+ }
+}
+</script>
+</body>
+</html>
